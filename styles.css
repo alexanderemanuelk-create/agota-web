@@ -156,27 +156,6 @@ textarea {
   border: 0;
 }
 
-/* ---- Hero ---- */
-
-.hero {
-  min-height: 60vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 0.15rem;
-  padding: 3.5rem 2rem 0.5rem;
-  background: #ffffff;
-}
-
-.hero-logo {
-  display: block;
-  height: 260px;
-  width: auto;
-  margin: 0 auto;
-}
-
 .eyebrow,
 .section-label {
   display: inline-flex;
@@ -187,30 +166,12 @@ textarea {
   color: var(--primary);
 }
 
-.hero h1 {
-  margin: 0;
-  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
-  line-height: 1.2;
-  color: var(--dark);
-}
-
-.hero p {
-  margin: 0;
-  max-width: 34rem;
-  font-size: 1.05rem;
-  color: var(--muted);
-}
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
   margin-top: 1rem;
-}
-
-.hero .hero-actions {
-  margin-top: 1.25rem;
 }
 
 .hero-cta,
@@ -252,29 +213,24 @@ textarea {
   color: var(--primary);
 }
 
-.hero .hero-cta,
-.hero .hero-secondary {
-  background: #ffffff;
-  color: var(--dark);
-  border: 1px solid var(--border);
-  padding: 1.2rem 2.75rem;
-  font-size: 1.1rem;
+/* ---- Center logo ---- */
+
+.center-logo-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 3.5rem 2rem 0;
+  background: var(--surface);
 }
 
-.hero .hero-cta:hover,
-.hero .hero-secondary:hover {
-  background: var(--primary);
-  color: #ffffff;
-  border-color: var(--primary);
+.center-logo {
+  height: 340px;
+  width: auto;
 }
 
 /* ---- Sections (single column, stacked) ---- */
 
 .section {
   padding: 5rem 2rem;
-}
-
-.section-alt {
   background: var(--surface);
 }
 
@@ -299,62 +255,17 @@ textarea {
   color: var(--muted);
 }
 
-.menu-grid,
-.gallery-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+.menu-poster {
   max-width: 42rem;
   margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--primary);
 }
 
-.menu-card {
-  background: #ffffff;
-  border: 1px solid var(--primary);
-  border-radius: 18px;
-  padding: 1.75rem;
+.menu-poster img {
   width: 100%;
-}
-
-.section-alt .menu-card {
-  background: #ffffff;
-}
-
-.menu-card h3 {
-  margin: 0 0 0.5rem;
-  font-size: 1.1rem;
-  color: var(--dark);
-}
-
-.menu-card p {
-  margin: 0 0 1rem;
-  color: var(--muted);
-}
-
-.pizza-card-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.pizza-card-head h3 {
-  margin: 0;
-}
-
-.pizza-price {
-  flex-shrink: 0;
-  font-weight: 700;
-  color: var(--primary);
-  white-space: nowrap;
-}
-
-.gallery-item {
-  height: 14rem;
-  background: #ffffff;
-  border: 1px solid var(--primary);
-  border-radius: 18px;
+  height: auto;
 }
 
 /* ---- Forms / Contact ---- */
