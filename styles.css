@@ -234,6 +234,14 @@ textarea {
   background: var(--surface);
 }
 
+#menu {
+  padding-bottom: 2rem;
+}
+
+#lokalita {
+  padding-top: 2rem;
+}
+
 .section-header {
   max-width: 42rem;
   margin: 0 auto 3rem;
@@ -426,6 +434,22 @@ textarea {
 
   .section {
     padding: 3.5rem 1.25rem;
+  }
+
+  #menu {
+    padding-bottom: 1.5rem;
+  }
+
+  #lokalita {
+    padding-top: 1.5rem;
+  }
+
+  .center-logo-wrap {
+    padding: 2rem 1.25rem 0;
+  }
+
+  .center-logo {
+    height: 160px;
   }
 }
 
