@@ -1,7 +1,7 @@
 /*
  * Vytvorí obchodne-podmienky.pdf a ochrana-osobnych-udajov.pdf.
  * Doplň UDAJE a spusti: node pravne/generuj.js
- * Prázdny údaj ('') sa v PDF zvýrazní ako [DOPLNIŤ] a dokument dostane označenie NÁVRH.
+ * Prázdny údaj ('') okrem telefónu sa v PDF zvýrazní ako [DOPLNIŤ] a dokument dostane označenie NÁVRH.
  */
 const fs = require('fs');
 const os = require('os');
@@ -10,22 +10,22 @@ const { execFileSync } = require('child_process');
 const { pathToFileURL } = require('url');
 
 const UDAJE = {
-  obchodneMeno: '', // presne podľa živnostenského / obchodného registra
-  sidlo: '', // miesto podnikania alebo sídlo
-  ico: '',
-  register: '', // napr. Okresný úrad ..., číslo živnostenského registra ...
-  platitelDph: '', // 'nie je platiteľom DPH' alebo 'IČ DPH: SK...'
-  telefon: '', // vyžaduje § 4 ods. 1 písm. c) zákona č. 22/2004 Z. z.
+  obchodneMeno: 'Samuel Aurel Kopáč', // presne podľa živnostenského / obchodného registra
+  sidlo: 'Koliesko 700/17, 059 40 Liptovská Teplička, Slovenská republika', // miesto podnikania alebo sídlo
+  ico: '57744858',
+  register: 'Živnostenský register', // TODO: doplniť okresný úrad a číslo živnostenského registra
+  platitelDph: 'Nie je platiteľom DPH', // 'nie je platiteľom DPH' alebo 'IČ DPH: SK...'
+  telefon: '', // TODO: kým je prázdny, riadok sa v PDF vynechá; vyžaduje § 4 ods. 1 písm. c) zákona č. 22/2004 Z. z.
   email: 'agotatruck@gmail.com',
-  uchovanieRecenzii: '', // napr. '12 mesiacov od doručenia'
-  ucinnost: '', // dátum účinnosti
+  vznikZivnosti: '8. 7. 2026',
+  zverejnene: '15. 12. 2026', // pri zmene textu uprav dátum
 };
 
 const POPISY = {
   obchodneMeno: 'obchodné meno', sidlo: 'sídlo / miesto podnikania', ico: 'IČO',
   register: 'register a číslo zápisu', platitelDph: 'platiteľ DPH áno/nie, IČ DPH',
-  telefon: 'telefónne číslo', email: 'e-mail', uchovanieRecenzii: 'doba uchovávania recenzií',
-  ucinnost: 'dátum účinnosti',
+  telefon: 'telefónne číslo', email: 'e-mail', vznikZivnosti: 'dátum vzniku živnosti',
+  zverejnene: 'dátum zverejnenia',
 };
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -39,7 +39,7 @@ const prevadzkovatel = `
 <tr><th>Zápis v registri</th><td>${u('register')}</td></tr>
 <tr><th>DPH</th><td>${u('platitelDph')}</td></tr>
 <tr><th>E-mail</th><td>${u('email')}</td></tr>
-<tr><th>Telefón</th><td>${u('telefon')}</td></tr>
+${UDAJE.telefon ? `<tr><th>Telefón</th><td>${u('telefon')}</td></tr>` : ''}
 </table>`;
 
 const podmienky = `
@@ -76,7 +76,7 @@ ${prevadzkovatel}
 
 <h2>10. Záverečné ustanovenia</h2>
 <p>Vzťahy súvisiace s používaním stránky sa riadia právnym poriadkom Slovenskej republiky. Prevádzkovateľ môže podmienky zmeniť, aktuálne znenie je vždy dostupné na stránke.</p>
-<p>Podmienky sú účinné od ${u('ucinnost')}.</p>`;
+<p>Podmienky sa vzťahujú na činnosť prevádzkovateľa od vzniku živnosti ${u('vznikZivnosti')}. Toto znenie bolo zverejnené ${u('zverejnene')}.</p>`;
 
 const sukromie = `
 <p>Tento dokument vysvetľuje, aké osobné údaje spracúvame na webovej stránke Agota Food Truck. Riadime sa nariadením (EÚ) 2016/679 (GDPR) a platným slovenským zákonom o ochrane osobných údajov.</p>
@@ -109,7 +109,7 @@ ${prevadzkovatel}
 
 <h2>5. Ako dlho údaje uchovávame</h2>
 <ul>
-<li>Recenzie a e-maily: ${u('uchovanieRecenzii')}.</li>
+<li>Recenzie a e-maily: kým sú potrebné na vybavenie vašej spätnej väzby alebo správy. Skôr ich vymažeme, ak o to oprávnene požiadate alebo úspešne namietnete proti spracúvaniu.</li>
 <li>Analytika: identifikátor návštevy sa podľa poskytovateľa automaticky zahodí po 24 hodinách, zostávajú súhrnné štatistiky.</li>
 <li>Záznam o voľbe cookies: 6 mesiacov vo vašom prehliadači.</li>
 </ul>
@@ -133,9 +133,9 @@ ${prevadzkovatel}
 <p>Osobné údaje nepoužívame na automatizované rozhodovanie ani profilovanie.</p>
 
 <h2>9. Účinnosť</h2>
-<p>Tento dokument je účinný od ${u('ucinnost')}. Aktuálne znenie je vždy dostupné na stránke.</p>`;
+<p>Prevádzkovateľ podniká od ${u('vznikZivnosti')}. Toto znenie je účinné od zverejnenia ${u('zverejnene')}. Aktuálne znenie je vždy dostupné na stránke.</p>`;
 
-const navrh = Object.values(UDAJE).some((v) => !v)
+const navrh = Object.entries(UDAJE).some(([k, v]) => !v && k !== 'telefon')
   ? '<p class="navrh">NÁVRH – pred zverejnením treba doplniť zvýraznené údaje</p>' : '';
 
 const html = (nadpis, telo) => `<!DOCTYPE html><html lang="sk"><head><meta charset="utf-8"><title>${nadpis} – Agota Food Truck</title><style>
