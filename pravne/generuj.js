@@ -13,7 +13,7 @@ const UDAJE = {
   obchodneMeno: 'Samuel Aurel Kopáč', // presne podľa živnostenského / obchodného registra
   sidlo: 'Koliesko 700/17, 059 40 Liptovská Teplička, Slovenská republika', // miesto podnikania alebo sídlo
   ico: '57744858',
-  register: 'Živnostenský register', // TODO: doplniť okresný úrad a číslo živnostenského registra
+  register: 'Živnostenský register Okresného úradu Poprad, č. 740-47090',
   platitelDph: 'Nie je platiteľom DPH', // 'nie je platiteľom DPH' alebo 'IČ DPH: SK...'
   telefon: '', // TODO: kým je prázdny, riadok sa v PDF vynechá; vyžaduje § 4 ods. 1 písm. c) zákona č. 22/2004 Z. z.
   email: 'agotatruck@gmail.com',
