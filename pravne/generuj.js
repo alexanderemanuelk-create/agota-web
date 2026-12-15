@@ -48,33 +48,29 @@ const podmienky = `
 ${prevadzkovatel}
 
 <h2>2. Na čo stránka slúži</h2>
-<p>Stránka informuje o food trucku Agota, o podujatiach a o mieste, kde ho možno nájsť, a umožňuje poslať recenziu.</p>
+<p>Stránka informuje o food trucku Agota, o podujatiach a mieste, kde ho možno nájsť.</p>
 <p>Cez stránku nie je možné objednať ani zaplatiť tovar alebo služby. Používaním stránky preto nevzniká kúpna zmluva. Jedlo a nápoje sa predávajú osobne pri food trucku.</p>
 
 <h2>3. Informácie na stránke</h2>
 <p>Informácie o podujatiach, termínoch a ponuke majú informatívny charakter a môžu sa zmeniť, napríklad pre počasie alebo rozhodnutie organizátora. Pri predaji platí ponuka, ceny a údaje o alergénoch uvedené priamo pri food trucku.</p>
 
-<h2>4. Recenzie</h2>
-<p>Recenziu môže poslať návštevník, ktorý má s food truckom osobnú skúsenosť. Pred odoslaním potvrdzuje, že recenzia vyjadruje jeho skutočný názor a že za ňu nedostal odmenu.</p>
-<p>Recenzia sa doručí prevádzkovateľovi e-mailom a na stránke sa automaticky nezverejňuje. Nesmie obsahovať protiprávny obsah ani zasahovať do práv iných osôb.</p>
-
-<h2>5. Autorské práva</h2>
+<h2>4. Autorské práva</h2>
 <p>Texty, fotografie, logo a grafika na stránke sú chránené právnymi predpismi o duševnom vlastníctve. Bez súhlasu prevádzkovateľa alebo iného nositeľa práv ich možno použiť len v rozsahu, ktorý dovoľuje zákon.</p>
 
-<h2>6. Služby a odkazy tretích strán</h2>
+<h2>5. Služby a odkazy tretích strán</h2>
 <p>Stránka obsahuje mapu a odkazy na služby spoločnosti Google. Na ich používanie sa vzťahujú podmienky tejto spoločnosti.</p>
 
-<h2>7. Reklamácie a riešenie sporov</h2>
+<h2>6. Reklamácie a riešenie sporov</h2>
 <p>Reklamáciu jedla, nápoja alebo služby možno uplatniť priamo pri food trucku alebo na kontaktoch uvedených v bode 1. Práva spotrebiteľa vyplývajúce z právnych predpisov nie sú týmito podmienkami obmedzené.</p>
 <p>Ak spotrebiteľ nie je spokojný s vybavením reklamácie alebo sa domnieva, že prevádzkovateľ porušil jeho práva, môže ho požiadať o nápravu. Ak prevádzkovateľ žiadosť zamietne alebo na ňu neodpovie do 30 dní od jej odoslania, spotrebiteľ môže podať návrh na alternatívne riešenie sporu podľa zákona č. 391/2015 Z. z., napríklad Slovenskej obchodnej inšpekcii. Právo obrátiť sa na súd tým nie je dotknuté.</p>
 
-<h2>8. Orgán dozoru</h2>
+<h2>7. Orgán dozoru</h2>
 <p>Slovenská obchodná inšpekcia, Inšpektorát SOI pre Prešovský kraj<br>Obrancov mieru 6, 080 01 Prešov<br>www.soi.sk</p>
 
-<h2>9. Osobné údaje a cookies</h2>
+<h2>8. Osobné údaje a cookies</h2>
 <p>Spracúvanie osobných údajov opisuje samostatný dokument Ochrana osobných údajov. Informácie o cookies a možnosť zmeniť súhlas sú v pätičke stránky.</p>
 
-<h2>10. Záverečné ustanovenia</h2>
+<h2>9. Záverečné ustanovenia</h2>
 <p>Vzťahy súvisiace s používaním stránky sa riadia právnym poriadkom Slovenskej republiky. Prevádzkovateľ môže podmienky zmeniť, aktuálne znenie je vždy dostupné na stránke.</p>
 <p>Podmienky sa vzťahujú na činnosť prevádzkovateľa od vzniku živnosti ${u('vznikZivnosti')}. Toto znenie bolo zverejnené ${u('zverejnene')}.</p>`;
 
@@ -88,28 +84,26 @@ ${prevadzkovatel}
 <h2>2. Aké údaje spracúvame a prečo</h2>
 <table class="grid">
 <tr><th>Situácia</th><th>Údaje</th><th>Účel</th><th>Právny základ</th></tr>
-<tr><td>Odoslanie recenzie</td><td>E-mail, hodnotenie, text recenzie</td><td>Vybavenie spätnej väzby a zlepšovanie služieb</td><td>Oprávnený záujem, čl. 6 ods. 1 písm. f) GDPR: poznať názor zákazníkov a vedieť naň odpovedať</td></tr>
 <tr><td>E-mail, ktorý nám pošlete</td><td>E-mail, obsah správy, priložené fotografie</td><td>Vybavenie správy</td><td>Oprávnený záujem, čl. 6 ods. 1 písm. f) GDPR: odpovedať na správy</td></tr>
 <tr><td>Zobrazenie stránky</td><td>IP adresa a technické údaje o požiadavke</td><td>Doručenie a bezpečnosť stránky</td><td>Oprávnený záujem, čl. 6 ods. 1 písm. f) GDPR: prevádzka bezpečnej stránky</td></tr>
 <tr><td>Analytika</td><td>Navštívená stránka, čas, zdroj návštevy, približná poloha, typ zariadenia a prehliadača</td><td>Súhrnná štatistika návštevnosti</td><td>Súhlas, čl. 6 ods. 1 písm. a) GDPR</td></tr>
 <tr><td>Mapa Google</td><td>IP adresa a údaje, ktoré si vyžiada Google</td><td>Zobrazenie mapy</td><td>Súhlas, čl. 6 ods. 1 písm. a) GDPR</td></tr>
 </table>
-<p>Poskytnutie údajov je dobrovoľné. Bez e-mailu a textu však recenziu nie je možné odoslať.</p>
+<p>Poskytnutie údajov je dobrovoľné.</p>
 
 <h2>3. Komu sa údaje sprístupňujú</h2>
 <ul>
 <li><strong>Vercel Inc. (USA)</strong> – hosting stránky a analytika Vercel Web Analytics.</li>
-<li><strong>EmailJS Pte. Ltd. (Singapur)</strong> – odoslanie formulára recenzie e-mailom. Servery služby sú v USA.</li>
 <li><strong>Google</strong> – e-mailová schránka Gmail, do ktorej prichádzajú správy, a mapa Google, ak si ju zobrazíte.</li>
 </ul>
 <p>Údaje môžeme poskytnúť aj orgánom verejnej moci, ak nám to ukladá zákon.</p>
 
 <h2>4. Prenos mimo Európskeho hospodárskeho priestoru</h2>
-<p>Uvedené služby môžu spracúvať údaje v USA. Vercel uvádza účasť v rámci EÚ – USA pre ochranu osobných údajov (Data Privacy Framework). EmailJS pri prenose používa štandardné zmluvné doložky EÚ. O zárukách spoločnosti Google informujú jej pravidlá ochrany súkromia na policies.google.com/privacy.</p>
+<p>Uvedené služby môžu spracúvať údaje v USA. Vercel uvádza účasť v rámci EÚ – USA pre ochranu osobných údajov (Data Privacy Framework). O zárukách spoločnosti Google informujú jej pravidlá ochrany súkromia na policies.google.com/privacy.</p>
 
 <h2>5. Ako dlho údaje uchovávame</h2>
 <ul>
-<li>Recenzie a e-maily: kým sú potrebné na vybavenie vašej spätnej väzby alebo správy. Skôr ich vymažeme, ak o to oprávnene požiadate alebo úspešne namietnete proti spracúvaniu.</li>
+<li>E-maily: kým sú potrebné na vybavenie vašej správy. Skôr ich vymažeme, ak o to oprávnene požiadate alebo úspešne namietnete proti spracúvaniu.</li>
 <li>Analytika: identifikátor návštevy sa podľa poskytovateľa automaticky zahodí po 24 hodinách, zostávajú súhrnné štatistiky.</li>
 <li>Záznam o voľbe cookies: 6 mesiacov vo vašom prehliadači.</li>
 </ul>
