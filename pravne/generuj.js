@@ -15,7 +15,7 @@ const UDAJE = {
   ico: '57744858',
   register: 'Živnostenský register Okresného úradu Poprad, č. 740-47090',
   platitelDph: 'Nie je platiteľom DPH', // 'nie je platiteľom DPH' alebo 'IČ DPH: SK...'
-  telefon: '', // TODO: kým je prázdny, riadok sa v PDF vynechá; vyžaduje § 4 ods. 1 písm. c) zákona č. 22/2004 Z. z.
+  telefon: '+421 907 205 751', // len v PDF, nie na stránke; vyžaduje § 4 ods. 1 písm. c) zákona č. 22/2004 Z. z.
   email: 'agotatruck@gmail.com',
   vznikZivnosti: '8. 7. 2026',
   zverejnene: '15. 12. 2026', // pri zmene textu uprav dátum
