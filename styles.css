@@ -213,20 +213,6 @@ textarea {
   color: var(--primary);
 }
 
-/* ---- Center logo ---- */
-
-.center-logo-wrap {
-  display: flex;
-  justify-content: center;
-  padding: 3.5rem 2rem 0;
-  background: var(--surface);
-}
-
-.center-logo {
-  height: 340px;
-  width: auto;
-}
-
 /* ---- Sections (single column, stacked) ---- */
 
 .section {
@@ -234,7 +220,7 @@ textarea {
   background: var(--surface);
 }
 
-#menu {
+#podujatia {
   padding-bottom: 2rem;
 }
 
@@ -263,17 +249,146 @@ textarea {
   color: var(--muted);
 }
 
-.menu-poster {
-  max-width: 42rem;
+/* ---- Events ---- */
+
+.events-list {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 56rem;
   margin: 0 auto;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--primary);
 }
 
-.menu-poster img {
+.event-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.event-card--upcoming {
+  border-color: var(--primary);
+}
+
+.event-media {
+  position: relative;
+  min-height: 260px;
+  background: var(--dark);
+}
+
+.event-media > img {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-media--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.event-media--empty > img {
+  position: static;
+  width: 60%;
   height: auto;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+.event-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.event-card--past .event-badge {
+  background: var(--dark);
+}
+
+.event-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.75rem 2rem;
+}
+
+.event-meta {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.event-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.event-desc {
+  margin: 0;
+  color: var(--muted);
+}
+
+.event-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.event-strip img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.event-link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.event-link::after {
+  content: " →";
+}
+
+.event-link:hover {
+  text-decoration: underline;
+}
+
+.events-empty {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.history-block {
+  margin-top: 4.5rem;
+}
+
+.history-block .section-header {
+  margin-bottom: 2rem;
 }
 
 /* ---- Forms / Contact ---- */
@@ -436,20 +551,34 @@ textarea {
     padding: 3.5rem 1.25rem;
   }
 
-  #menu {
+  #podujatia {
     padding-bottom: 1.5rem;
+  }
+
+  .event-card {
+    grid-template-columns: 1fr;
+  }
+
+  .event-media {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .event-media--empty {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .event-body {
+    padding: 1.4rem 1.25rem 1.5rem;
+  }
+
+  .history-block {
+    margin-top: 3rem;
   }
 
   #lokalita {
     padding-top: 1.5rem;
-  }
-
-  .center-logo-wrap {
-    padding: 2rem 1.25rem 0;
-  }
-
-  .center-logo {
-    height: 160px;
   }
 }
 
@@ -628,5 +757,342 @@ textarea {
   .review-col-left {
     border-right: none;
     border-bottom: 1px solid var(--border);
+  }
+}
+
+/* ---- Cookies ---- */
+
+.privacy-panel[hidden],
+.privacy-panel [hidden],
+.map-panel [hidden] {
+  display: none;
+}
+
+.privacy-panel {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 9; /* pod hlavičkou, aby neprekryla otvorené menu */
+  max-width: 44rem;
+  max-height: calc(100vh - 8rem);
+  margin: 0 auto;
+  padding: 1.5rem;
+  overflow-y: auto;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(7, 26, 15, 0.25);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.privacy-panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.privacy-panel p {
+  margin: 0 0 0.4rem;
+}
+
+.privacy-settings {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.privacy-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.privacy-option input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--primary);
+}
+
+.privacy-option strong {
+  display: block;
+}
+
+.privacy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.privacy-actions button {
+  flex: 1 1 auto;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid var(--primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.map-consent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 380px;
+  padding: 2rem;
+  background: var(--background);
+  text-align: center;
+}
+
+.map-consent p {
+  margin: 0;
+  max-width: 26rem;
+  color: var(--muted);
+}
+
+.map-consent button {
+  cursor: pointer;
+}
+
+.footer-legal {
+  flex-wrap: wrap;
+}
+
+.footer-legal button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.footer-legal button:hover {
+  color: #ffffff;
+}
+
+.text-page {
+  flex: 1;
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.text-page h1 {
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.text-page table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.text-page th,
+.text-page td {
+  padding: 0.7rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.rating-circle:focus-visible,
+.privacy-panel :focus-visible {
+  outline: 2px solid var(--dark);
+  outline-offset: 2px;
+}
+
+.review-photos a {
+  color: var(--primary);
+}
+
+.review-photos {
+  margin: 0 0 1.75rem;
+}
+
+button.hero-cta,
+button.button {
+  border: 1px solid var(--primary);
+  cursor: pointer;
+}
+
+/* ---- Úvodná stránka: fotka na pozadí, logo v strede hlavičky ---- */
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 0.7rem 2.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.top-bar a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.top-bar a:hover {
+  text-decoration: underline;
+}
+
+.hero-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 3rem);
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.5)),
+    url("photos/hero.jpg") center / cover no-repeat,
+    var(--dark);
+  color: #ffffff;
+}
+
+.home .site-header {
+  position: relative;
+  min-height: 150px;
+  padding: 1rem 2.5rem;
+  background: none;
+  border: 0;
+  backdrop-filter: none;
+}
+
+.home .brand {
+  position: absolute;
+  top: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.home .brand-logo {
+  height: 120px;
+  filter: brightness(0) invert(1);
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem 5rem;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: Garamond, "EB Garamond", Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.hero p {
+  max-width: 44rem;
+  margin: 1.75rem 0 3rem;
+  font-family: Garamond, "EB Garamond", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.35;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2rem;
+}
+
+.hero-btn {
+  min-width: 12rem;
+  padding: 0.8rem 2rem;
+  background: var(--primary);
+  color: #ffffff;
+  font-family: Garamond, "EB Garamond", Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+
+.hero-btn--light {
+  background: #f2f2f2;
+  color: #111111;
+}
+
+.hero-btn:hover {
+  filter: brightness(0.9);
+}
+
+@media (min-width: 721px) {
+  .home .site-nav {
+    width: 100%;
+    max-width: 78rem;
+    margin: 0 auto;
+    gap: 2.5rem;
+  }
+
+  .home .site-nav a {
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .home .site-nav a:hover,
+  .home .site-nav a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.5rem;
+  }
+
+  /* Prvé dva odkazy sú vľavo od loga, zvyšok vpravo. */
+  .home .site-nav a:nth-of-type(3) {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-toggle {
+    flex-direction: column;
+    z-index: 1;
+  }
+
+  .top-bar {
+    justify-content: center;
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .home .site-header {
+    min-height: 125px;
+    padding: 1rem 1.25rem;
+  }
+
+  .home .brand-logo {
+    height: 95px;
+  }
+
+  .home .nav-toggle span {
+    background: #ffffff;
+  }
+
+  .home .nav-toggle:hover,
+  .home .nav-toggle:focus-visible {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .home .site-nav {
+    margin-top: 110px;
+    padding: 0.5rem 1rem 1rem;
+    background: var(--background);
+    border-radius: 14px;
   }
 }

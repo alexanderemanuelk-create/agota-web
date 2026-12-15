@@ -9,8 +9,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css" />
+    <script src="../agota-privacy.js" defer></script>
     <script src="../translate.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script defer src="email.min.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -24,7 +25,7 @@
         <span></span>
       </button>
       <nav class="site-nav" id="primary-navigation" data-visible="false">
-        <a href="../index.html#menu">Menu</a>
+        <a href="../index.html#podujatia" data-en="Events">Podujatia</a>
         <a href="./" data-en="Reviews">Recenzie</a>
         <a href="../index.html#lokalita" data-en="Location">Lokalita</a>
         <div class="lang-switch" role="group" aria-label="Jazyk">
@@ -60,24 +61,20 @@
 
             <div class="review-text-block">
               <h2 data-en="Write us a review">Napíšte nám recenziu</h2>
-              <textarea class="review-textarea" name="message" id="message" rows="8" placeholder="Podeľte sa o svoje skúsenosti..." data-en-placeholder="Share your experience..." required></textarea>
+              <textarea class="review-textarea" name="message" id="message" rows="8" maxlength="5000" placeholder="Podeľte sa o svoje skúsenosti..." data-en-placeholder="Share your experience..." required></textarea>
 
               <h3 data-en="Your email">Váš e-mail</h3>
               <input type="email" class="review-email-input" name="email" id="email" placeholder="Zadajte váš e-mail" data-en-placeholder="Enter your email" required />
 
-              <h3 data-en="Add photos">Pridať fotografie</h3>
-              <p class="review-optional" data-en="Optional">Voliteľné</p>
-              <label class="review-upload">
-                <input type="file" accept="image/*" multiple hidden />
-                <span class="review-upload-icon" aria-hidden="true">🖼</span>
-                <span class="review-upload-title" data-en="Click to add photos">Kliknite pre pridanie fotografií</span>
-                <span class="review-upload-hint" data-en="or drag them here">alebo ich potiahnite</span>
-              </label>
+              <h3 data-en="Photos">Fotografie</h3>
+              <p class="review-photos"><span data-en="Want to share photos? Send them to">Chcete pridať aj fotky? Pošlite nám ich na</span> <a href="mailto:agotatruck@gmail.com?subject=Fotky%20k%20recenzii">agotatruck@gmail.com</a></p>
 
               <label class="checkbox-label review-consent">
                 <input type="checkbox" name="consent" required />
                 <span data-en="I honestly declare that this review is based solely on my personal experience and expresses my genuine opinion. I have no ownership or personal connection to this business and did not receive any financial or material reward for writing it.">Čestne vyhlasujem, že táto recenzia vychádza výhradne z mojej osobnej skúsenosti a vyjadruje môj skutočný názor. Nie som s týmto podnikom nijako majetkovo ani osobne prepojený a za jej napísanie som nedostal žiadnu finančnú ani materiálnu odmenu.</span>
               </label>
+
+              <p class="review-photos"><span data-en="We use your email and review to handle your feedback.">Váš e-mail a recenziu spracujeme na vybavenie vašej spätnej väzby.</span> <a href="/pravne/ochrana-osobnych-udajov.pdf" target="_blank" rel="noopener" data-en="Privacy policy">Ochrana osobných údajov</a></p>
 
               <button type="submit" class="hero-cta review-submit" id="submit-btn" data-en="Send review">Odoslať recenziu</button>
               <p class="form-message" id="form-status" aria-live="polite"></p>
@@ -90,12 +87,8 @@
     <footer class="site-footer">
       <div class="contact-details">
         <div>
-          <strong data-en="Phone">Telefón</strong>
-          <p>+421 900 123 456</p>
-        </div>
-        <div>
           <strong>Email</strong>
-          <p>info@agota-web.sk</p>
+          <p>agotatruck@gmail.com</p>
         </div>
         <div>
           <strong data-en="Address">Adresa</strong>
@@ -104,8 +97,10 @@
       </div>
       <div class="footer-bottom">
         <p class="footer-legal">
-          <a href="#" data-en="Terms and conditions">Obchodné podmienky</a>
-          <a href="#" data-en="Privacy policy">Ochrana osobných údajov</a>
+          <a href="/pravne/obchodne-podmienky.pdf" target="_blank" rel="noopener" data-en="Terms and conditions">Obchodné podmienky</a>
+          <a href="/pravne/ochrana-osobnych-udajov.pdf" target="_blank" rel="noopener" data-en="Privacy policy">Ochrana osobných údajov</a>
+          <a href="/cookies/">Cookies</a>
+          <button type="button" data-privacy-open data-en="Cookie settings">Nastavenia cookies</button>
         </p>
         <p data-en="© 2026 Agota Food Truck. All rights reserved.">© 2026 Agota Food Truck. Všetky práva vyhradené.</p>
       </div>
@@ -149,25 +144,30 @@
           });
         }
 
+        function select(value) {
+          selected = value;
+          ratingGroup.setAttribute('data-rating', String(value));
+          ratingInput.value = String(value);
+          circles.forEach((circle, index) => {
+            circle.setAttribute('aria-pressed', String(index + 1 === value));
+          });
+          paint(value);
+        }
+
         circles.forEach((circle, index) => {
           circle.addEventListener('mouseenter', () => paint(index + 1));
           circle.addEventListener('click', () => {
-            selected = index + 1;
-            ratingGroup.setAttribute('data-rating', String(selected));
-            if (ratingInput) {
-              ratingInput.value = String(selected);
-            }
-            paint(selected);
+            select(index + 1);
           });
         });
 
         ratingGroup.addEventListener('mouseleave', () => paint(selected));
+        document.getElementById('recenzia-form').addEventListener('reset', () => select(0));
+        select(0);
       }
 
       const reviewForm = document.getElementById('recenzia-form');
-      if (reviewForm && window.emailjs) {
-        emailjs.init('KT_DMzDG0pPAZ5Rjf');
-
+      if (reviewForm) {
         reviewForm.addEventListener('submit', function (e) {
           e.preventDefault();
 
@@ -178,6 +178,24 @@
           const emailInput = document.getElementById('email');
           const email = emailInput ? emailInput.value.trim() : '';
           const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          function showError(sk, en) {
+            formMessage.textContent = isEn ? en : sk;
+            formMessage.classList.remove('form-message--success');
+          }
+
+          if (ratingInput.value === '0') {
+            showError('Prosím, vyberte hodnotenie od 1 do 5.', 'Please choose a rating from 1 to 5.');
+            ratingGroup.querySelector('.rating-circle').focus();
+            return;
+          }
+
+          const messageInput = document.getElementById('message');
+          if (!messageInput.value.trim()) {
+            showError('Prosím, napíšte text recenzie.', 'Please write your review.');
+            messageInput.focus();
+            return;
+          }
 
           if (consent && !consent.checked) {
             if (formMessage) {
@@ -202,10 +220,18 @@
             return;
           }
 
+          // Knižnica sa nemusela načítať (výpadok siete, blokovanie reklám).
+          if (!window.emailjs) {
+            showError('Recenziu sa nepodarilo odoslať. Napíšte nám prosím na agotatruck@gmail.com.',
+              'Your review could not be sent. Please email us at agotatruck@gmail.com.');
+            return;
+          }
+
+          formMessage.textContent = '';
           submitBtn.disabled = true;
           submitBtn.textContent = isEn ? 'Sending...' : 'Odosielam...';
 
-          emailjs.sendForm('service_bwrw2kr', 'template_xyn1w9m', reviewForm)
+          emailjs.sendForm('service_bwrw2kr', 'template_xyn1w9m', reviewForm, { publicKey: 'KT_DMzDG0pPAZ5Rjf' })
             .then(() => {
               if (formMessage) {
                 formMessage.textContent = isEn
@@ -214,11 +240,6 @@
                 formMessage.classList.add('form-message--success');
               }
               reviewForm.reset();
-              ratingGroup.setAttribute('data-rating', '0');
-              if (ratingInput) {
-                ratingInput.value = '0';
-              }
-              ratingGroup.querySelectorAll('.rating-circle').forEach((circle) => circle.classList.remove('is-filled'));
             })
             .catch((err) => {
               if (formMessage) {
@@ -236,9 +257,5 @@
         });
       }
     </script>
-    <script>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>

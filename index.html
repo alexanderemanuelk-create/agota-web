@@ -9,9 +9,17 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="styles.css" />
+    <script src="events.js" defer></script>
+    <script src="events-ui.js" defer></script>
+    <script src="agota-privacy.js" defer></script>
     <script src="translate.js" defer></script>
   </head>
-  <body>
+  <body class="home">
+    <div class="top-bar">
+      <span>Email: <a href="mailto:agotatruck@gmail.com">agotatruck@gmail.com</a></span>
+      <span><span data-en="Address:">Adresa:</span> <a href="#lokalita">Liptovská Teplička, 059 40</a></span>
+    </div>
+    <div class="hero-wrap">
     <header class="site-header">
       <a href="/" class="brand">
         <img src="photos/agota-logo-stamp.png" alt="Agota Food Truck" class="brand-logo" />
@@ -23,7 +31,7 @@
         <span></span>
       </button>
       <nav class="site-nav" id="primary-navigation" data-visible="false">
-        <a href="#menu">Menu</a>
+        <a href="#podujatia" data-en="Events">Podujatia</a>
         <a href="recenzie/" data-en="Reviews">Recenzie</a>
         <a href="#lokalita" data-en="Location">Lokalita</a>
         <div class="lang-switch" role="group" aria-label="Jazyk">
@@ -34,24 +42,32 @@
       </nav>
     </header>
 
+      <!-- Fotka na pozadí: photos/hero.jpg (na šírku, aspoň 1920 px) -->
+      <section class="hero">
+        <h1>Agota Food Truck</h1>
+        <p data-en="Fresh ingredients, honest preparation, and flavors you'll fall in love with from the very first bite.">Čerstvé suroviny, poctivá príprava a chute, ktoré si zamilujete na prvé zahryznutie.</p>
+        <div class="hero-buttons">
+          <a href="#podujatia" class="hero-btn hero-btn--light" data-en="Events">Podujatia</a>
+          <a href="#lokalita" class="hero-btn" data-en="Where to find us">Kde nás nájdete</a>
+        </div>
+      </section>
+    </div>
+
     <main>
-      <div class="center-logo-wrap">
-        <img src="photos/agota-logo-stamp.png" alt="Agota Food Truck" class="center-logo" />
-      </div>
-
-      <section class="section" id="menu">
+      <section class="section" id="podujatia">
         <div class="section-header">
-          <span class="section-label">Menu</span>
-          <h2 data-en="Our Menu">Naše menu</h2>
-          <p data-en="Fresh ingredients, honest preparation, and flavors you'll fall in love with from the very first bite.">Čerstvé suroviny, poctivá príprava a chute, ktoré si zamilujete na prvé zahryznutie.</p>
+          <span class="section-label" data-en="Events">Podujatia</span>
+          <h2 data-en="Where we'll be next">Kde nás stretnete</h2>
+          <p data-en="Village celebrations, festivals and local events around Liptovská Teplička. Come by for something good.">Dedinské slávnosti, festivaly a akcie v okolí Liptovskej Tepličky. Príďte si za nami po niečo dobré.</p>
         </div>
+        <div class="events-list" id="events-upcoming"></div>
 
-        <div class="menu-poster">
-          <img src="photos/nakl.alko.free.A3.png" alt="Agota Food Truck Menu" />
-        </div>
-
-        <div class="hero-actions">
-          <a href="photos/nakl.alko.free.A3.png" target="_blank" rel="noopener noreferrer" class="hero-cta" data-en="Discover now">Objaviť teraz</a>
+        <div class="history-block" id="history-block">
+          <div class="section-header">
+            <span class="section-label" data-en="Our story">Naša história</span>
+            <h2 data-en="Where we've been">Kde sme už boli</h2>
+          </div>
+          <div class="events-list" id="events-past"></div>
         </div>
       </section>
 
@@ -66,10 +82,15 @@
           <iframe
             class="map-frame"
             title="Mapa lokality"
-            src="https://www.google.com/maps?q=48.964824,20.090021&z=15&output=embed"
+            hidden
+            data-src="https://www.google.com/maps?q=48.964824,20.090021&z=15&output=embed"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
           ></iframe>
+          <div class="map-consent">
+            <p data-en="The map is provided by Google. Showing it sends data to Google, which may set its own cookies.">Mapu poskytuje Google. Jej zobrazením sa údaje odošlú spoločnosti Google, ktorá môže uložiť vlastné cookies.</p>
+            <button type="button" class="button" data-map-load data-en="Show map">Zobraziť mapu</button>
+          </div>
         </div>
 
         <div class="hero-actions">
@@ -82,10 +103,6 @@
     <footer class="site-footer">
       <div class="contact-details">
         <div>
-          <strong data-en="Phone">Telefón</strong>
-          <p>+421 907 205 751</p>
-        </div>
-        <div>
           <strong>Email</strong>
           <p>agotatruck@gmail.com</p>
         </div>
@@ -96,8 +113,10 @@
       </div>
       <div class="footer-bottom">
         <p class="footer-legal">
-          <a href="#" data-en="Terms and conditions">Obchodné podmienky</a>
-          <a href="#" data-en="Privacy policy">Ochrana osobných údajov</a>
+          <a href="/pravne/obchodne-podmienky.pdf" target="_blank" rel="noopener" data-en="Terms and conditions">Obchodné podmienky</a>
+          <a href="/pravne/ochrana-osobnych-udajov.pdf" target="_blank" rel="noopener" data-en="Privacy policy">Ochrana osobných údajov</a>
+          <a href="/cookies/">Cookies</a>
+          <button type="button" data-privacy-open data-en="Cookie settings">Nastavenia cookies</button>
         </p>
         <p data-en="© 2026 Agota Food Truck. All rights reserved.">© 2026 Agota Food Truck. Všetky práva vyhradené.</p>
       </div>
@@ -128,9 +147,5 @@
         });
       });
     </script>
-    <script>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>
