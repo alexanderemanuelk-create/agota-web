@@ -34,14 +34,6 @@
       btn.addEventListener('click', function () {
         var lang = btn.dataset.lang;
 
-        if (lang === 'lt') {
-          // LT is a placeholder language block only — no translation exists for it.
-          document.querySelectorAll('.lang-btn').forEach(function (b) {
-            b.classList.toggle('is-active', b === btn);
-          });
-          return;
-        }
-
         applyLanguage(lang);
         localStorage.setItem(STORAGE_KEY, lang);
       });
