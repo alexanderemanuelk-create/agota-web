@@ -469,6 +469,12 @@ textarea {
   gap: 0.75rem 1.75rem;
 }
 
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
 .footer-social:focus-visible {
   border-radius: 50%;
 }
