@@ -676,25 +676,11 @@ button.button {
 
 /* ---- Úvodná stránka: fotka na pozadí, logo v strede hlavičky ---- */
 
-.top-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  padding: 0.7rem 2.5rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.top-bar a {
-  color: var(--primary);
-  text-decoration: none;
-}
-
 .hero-wrap {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 3rem);
+  min-height: 100vh;
   background:
     linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.5)),
     url("photos/hero.jpg") center / cover no-repeat,
@@ -760,7 +746,7 @@ button.button {
 .hero-btn {
   min-width: 10.5rem;
   padding: 0.5rem 1.5rem;
-  border: 2px solid var(--primary);
+  border: 4px solid var(--primary);
   border-radius: 999px;
   background: #ffffff;
   color: #111111;
@@ -794,12 +780,6 @@ button.button {
   .nav-toggle {
     flex-direction: column;
     z-index: 1;
-  }
-
-  .top-bar {
-    justify-content: center;
-    padding: 0.6rem 1rem;
-    font-size: 0.8rem;
   }
 
   .home .site-header {
@@ -841,7 +821,7 @@ button.button {
   color: #ffffff;
 }
 
-:is(.site-nav, .top-bar, .footer-legal, .text-page, .privacy-panel) a:is(:hover, :focus-visible),
+:is(.site-nav, .footer-legal, .text-page, .privacy-panel) a:is(:hover, :focus-visible),
 .footer-legal button:is(:hover, :focus-visible),
 .event-link:is(:hover, :focus-visible) {
   text-decoration: underline;
@@ -857,8 +837,8 @@ button.button {
 
 /* Červený rám okolo prvku označeného klávesnicou alebo kliknutím. */
 :focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
+  outline: 4px solid var(--primary);
+  outline-offset: 4px;
   border-radius: 4px;
 }
 
