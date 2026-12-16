@@ -97,8 +97,8 @@ textarea {
 }
 
 .lang-line {
-  width: 2rem;
-  height: 1px;
+  width: 1px;
+  height: 1.1rem;
   background: rgba(255, 255, 255, 0.5);
 }
 
