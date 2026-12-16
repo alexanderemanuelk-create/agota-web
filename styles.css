@@ -1,6 +1,7 @@
 :root {
   color-scheme: light;
   --primary: #a01d20;
+  --primary-hover: #74110f;
   --dark: #071a0f;
   --background: #ffffff;
   --surface: #f6f6f5;
@@ -92,12 +93,9 @@ textarea {
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--muted);
-  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.lang-btn.is-active,
-.lang-btn:hover,
-.lang-btn:focus-visible {
+.lang-btn.is-active {
   background: var(--primary);
   color: #ffffff;
 }
@@ -114,12 +112,6 @@ textarea {
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 500;
-  transition: color 0.2s ease;
-}
-
-.site-nav a:hover,
-.site-nav a:focus-visible {
-  color: var(--primary);
 }
 
 .nav-toggle {
@@ -129,11 +121,6 @@ textarea {
   cursor: pointer;
   padding: 0.6rem;
   border-radius: 12px;
-}
-
-.nav-toggle:hover,
-.nav-toggle:focus-visible {
-  background: var(--surface);
 }
 
 .nav-toggle span {
@@ -186,7 +173,6 @@ textarea {
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
-  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
 }
 
 .hero-cta,
@@ -195,22 +181,11 @@ textarea {
   color: #ffffff;
 }
 
-.hero-cta:hover,
-.button:hover {
-  transform: translateY(-1px);
-}
-
 .hero-secondary,
 .secondary-cta {
   background: transparent;
   color: var(--dark);
   border: 1px solid var(--border);
-}
-
-.hero-secondary:hover,
-.secondary-cta:hover {
-  border-color: var(--primary);
-  color: var(--primary);
 }
 
 /* ---- Sections (single column, stacked) ---- */
@@ -373,10 +348,6 @@ textarea {
   content: " →";
 }
 
-.event-link:hover {
-  text-decoration: underline;
-}
-
 .events-empty {
   margin: 0;
   text-align: center;
@@ -467,10 +438,6 @@ textarea {
 .footer-legal a {
   color: rgba(255, 255, 255, 0.75);
   text-decoration: underline;
-}
-
-.footer-legal a:hover {
-  color: #ffffff;
 }
 
 /* ---- Mobile ---- */
@@ -669,10 +636,6 @@ textarea {
   cursor: pointer;
 }
 
-.footer-legal button:hover {
-  color: #ffffff;
-}
-
 .text-page {
   flex: 1;
   width: 100%;
@@ -730,10 +693,6 @@ button.button {
 .top-bar a {
   color: var(--primary);
   text-decoration: none;
-}
-
-.top-bar a:hover {
-  text-decoration: underline;
 }
 
 .hero-wrap {
@@ -818,10 +777,6 @@ button.button {
   color: #111111;
 }
 
-.hero-btn:hover {
-  filter: brightness(0.9);
-}
-
 @media (min-width: 721px) {
   .home .site-nav {
     width: 100%;
@@ -835,12 +790,6 @@ button.button {
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-  }
-
-  .home .site-nav a:hover,
-  .home .site-nav a:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: 0.5rem;
   }
 
   /* Prvý odkaz je vľavo od loga, zvyšok vpravo. */
@@ -874,15 +823,36 @@ button.button {
     background: #ffffff;
   }
 
-  .home .nav-toggle:hover,
-  .home .nav-toggle:focus-visible {
-    background: rgba(255, 255, 255, 0.2);
-  }
-
   .home .site-nav {
     margin-top: 110px;
     padding: 0.5rem 1rem 1rem;
     background: var(--background);
     border-radius: 14px;
   }
+}
+
+/* ---- Hover: jeden pre všetky tlačidlá, jeden pre všetky textové odkazy ---- */
+
+.hero-btn,
+.hero-cta,
+.hero-secondary,
+.secondary-cta,
+.button,
+.lang-btn,
+.nav-toggle {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+:is(.hero-btn, .hero-cta, .hero-secondary, .secondary-cta, .button, .lang-btn, .nav-toggle):is(:hover, :focus-visible) {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #ffffff;
+}
+
+:is(.site-nav, .top-bar, .footer-legal, .text-page, .privacy-panel) a:is(:hover, :focus-visible),
+.footer-legal button:is(:hover, :focus-visible),
+.event-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
 }
