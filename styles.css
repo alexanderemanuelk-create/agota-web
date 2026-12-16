@@ -668,11 +668,6 @@ textarea {
   vertical-align: top;
 }
 
-.privacy-panel :focus-visible {
-  outline: 2px solid var(--dark);
-  outline-offset: 2px;
-}
-
 button.hero-cta,
 button.button {
   border: 1px solid var(--primary);
@@ -764,7 +759,8 @@ button.button {
 
 .hero-btn {
   min-width: 10.5rem;
-  padding: 0.55rem 1.5rem;
+  padding: 0.5rem 1.5rem;
+  border: 2px solid var(--primary);
   border-radius: 999px;
   background: #ffffff;
   color: #111111;
@@ -856,4 +852,21 @@ button.button {
 /* Biele tlačidlá v úvode prejdú na základnú červenú. */
 .hero-btn:is(:hover, :focus-visible) {
   background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Červený rám okolo prvku označeného klávesnicou alebo kliknutím. */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Na tmavom pozadí svetlejšia červená, aby bolo rám vidieť. */
+:is(.hero-wrap, .site-footer) :focus-visible {
+  outline-color: #f0575a;
+}
+
+:is(.hero-btn, .hero-cta, .secondary-cta, .button, .lang-btn):focus-visible {
+  border-radius: 999px;
 }
