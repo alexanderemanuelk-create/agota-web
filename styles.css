@@ -74,30 +74,32 @@ textarea {
 }
 
 .lang-switch {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.2rem;
-  padding: 0.2rem;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .lang-btn {
+  padding: 0.25rem;
   border: none;
-  background: transparent;
+  background: none;
   cursor: pointer;
-  padding: 0.35rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.95rem;
   letter-spacing: 0.04em;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .lang-btn.is-active {
-  background: var(--primary);
   color: #ffffff;
+  font-weight: 700;
+}
+
+.lang-line {
+  width: 2rem;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
 }
 
 .site-nav {
@@ -348,10 +350,12 @@ textarea {
   content: " →";
 }
 
-.events-empty {
-  margin: 0;
-  text-align: center;
-  color: var(--muted);
+.events-list:empty {
+  display: none;
+}
+
+.events-list:empty + .history-block {
+  margin-top: 0;
 }
 
 .history-block {
@@ -484,11 +488,6 @@ textarea {
 
   .site-nav a:first-of-type {
     border-top: none;
-  }
-
-  .lang-switch {
-    align-self: center;
-    margin-top: 0.5rem;
   }
 
   .section {
@@ -810,18 +809,18 @@ button.button {
 .hero-secondary,
 .secondary-cta,
 .button,
-.lang-btn,
 .nav-toggle {
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-:is(.hero-btn, .hero-cta, .hero-secondary, .secondary-cta, .button, .lang-btn, .nav-toggle):is(:hover, :focus-visible) {
+:is(.hero-btn, .hero-cta, .hero-secondary, .secondary-cta, .button, .nav-toggle):is(:hover, :focus-visible) {
   background-color: var(--primary-hover);
   border-color: var(--primary-hover);
   color: #ffffff;
 }
 
 :is(.site-nav, .footer-legal, .text-page, .privacy-panel) a:is(:hover, :focus-visible),
+.lang-btn:is(:hover, :focus-visible),
 .footer-legal button:is(:hover, :focus-visible),
 .event-link:is(:hover, :focus-visible) {
   text-decoration: underline;
@@ -847,6 +846,6 @@ button.button {
   outline-color: #f0575a;
 }
 
-:is(.hero-btn, .hero-cta, .secondary-cta, .button, .lang-btn):focus-visible {
+:is(.hero-btn, .hero-cta, .secondary-cta, .button):focus-visible {
   border-radius: 999px;
 }

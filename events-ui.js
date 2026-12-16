@@ -105,13 +105,7 @@
     if (!up || !past || !window.AGOTA_EVENTS) return;
     var groups = split(window.AGOTA_EVENTS);
 
-    if (groups.upcoming.length) {
-      groups.upcoming.forEach(function (e) { up.appendChild(card(e, 'upcoming')); });
-    } else {
-      up.appendChild(el('p', 'events-empty',
-        'Nové termíny čoskoro. Sledujte nás na Instagrame.',
-        'New dates coming soon. Follow us on Instagram.'));
-    }
+    groups.upcoming.forEach(function (e) { up.appendChild(card(e, 'upcoming')); });
 
     if (groups.past.length) {
       groups.past.forEach(function (e) { past.appendChild(card(e, 'past')); });
