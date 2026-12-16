@@ -476,7 +476,7 @@ textarea {
 }
 
 .footer-social:focus-visible {
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .footer-legal button {
