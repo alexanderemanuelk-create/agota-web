@@ -759,22 +759,18 @@ button.button {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem 2rem;
+  gap: 0.9rem 1.25rem;
 }
 
 .hero-btn {
-  min-width: 12rem;
-  padding: 0.8rem 2rem;
-  background: var(--primary);
-  color: #ffffff;
-  font-family: Garamond, "EB Garamond", Georgia, "Times New Roman", serif;
-  font-size: 1.3rem;
-  text-decoration: none;
-}
-
-.hero-btn--light {
-  background: #f2f2f2;
+  min-width: 10.5rem;
+  padding: 0.55rem 1.5rem;
+  border-radius: 999px;
+  background: #ffffff;
   color: #111111;
+  font-family: Garamond, "EB Garamond", Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  text-decoration: none;
 }
 
 @media (min-width: 721px) {
@@ -855,4 +851,9 @@ button.button {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.35em;
+}
+
+/* Biele tlačidlá v úvode prejdú na základnú červenú. */
+.hero-btn:is(:hover, :focus-visible) {
+  background-color: var(--primary);
 }
